@@ -33,7 +33,8 @@ function normaliseEntry(
 		title: item.title ?? "(untitled)",
 		link: item.link ?? "",
 		date: item.isoDate ? new Date(item.isoDate) : null,
-		author: item.creator ?? null,
+		author:
+			item.creator ?? (typeof item.author === "string" ? item.author : null),
 		content,
 		wordCount: content ? countWords(content) : null,
 		source: feedTitle || new URL(feedUrl).hostname,
