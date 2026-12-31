@@ -85,6 +85,17 @@ describe("renderEntriesTable", () => {
 		expect(result).toContain("Post One");
 	});
 
+	test("line breaks and pipes stay inside their cells", () => {
+		const entry = {
+			...entries[0],
+			title: "One\r\nTwo | Three",
+			source: "A\nB",
+		};
+		const result = renderEntriesTable({ entries: [entry], multiSource: true });
+		expect(result.split("\n")).toHaveLength(3);
+		expect(result).toContain("| A B | One Two \\| Three |");
+	});
+
 	test("multi source table includes Source column", () => {
 		const result = renderEntriesTable({
 			entries,

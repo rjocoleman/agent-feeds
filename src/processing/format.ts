@@ -21,7 +21,7 @@ export function truncateUrl(url: string, maxLength = 60): string {
 }
 
 export function escapeCell(text: string): string {
-	return text.replace(/\|/g, "\\|");
+	return text.replace(/[\r\n]+/g, " ").replace(/\|/g, "\\|");
 }
 
 export function formatDate(date: Date | null): string {

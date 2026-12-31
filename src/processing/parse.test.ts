@@ -37,6 +37,7 @@ describe("parseFeedString", () => {
 
 		const first = feed.entries[0];
 		expect(first.title).toBe("Atom Entry One");
+		expect(first.author).toBe("Charlie");
 		expect(first.link).toBe("https://atom.example.com/entry-one");
 		expect(first.content).toContain("bold");
 	});
